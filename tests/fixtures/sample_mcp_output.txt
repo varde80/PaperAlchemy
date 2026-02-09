@@ -1,0 +1,26 @@
+Based on the analysis of recent trends in attention mechanisms and parameter-efficient fine-tuning, here are my research ideas:
+
+```json
+[
+  {
+    "title": "Adaptive Sparse Attention for Long Documents",
+    "motivation": "Current attention mechanisms struggle with documents exceeding 4096 tokens due to quadratic complexity. While Flash Attention improves IO efficiency, it still computes full attention. Sparse attention patterns (local, strided) reduce complexity but use fixed patterns that may not be optimal for all tasks or document structures.",
+    "methodology": "We propose a two-phase attention mechanism: (1) a lightweight scoring network predicts which token pairs are likely to be important based on positional and semantic features, (2) full attention is computed only for high-scoring pairs while low-scoring pairs use cached approximations. The scoring network is trained end-to-end with the main model using a sparsity-inducing loss that balances accuracy and efficiency. For documents with clear structure (headings, sections), we incorporate hierarchical biases into the scoring network.",
+    "expected_contribution": "This approach could reduce computational complexity from O(n²) to O(n log n) for typical documents while maintaining 98%+ of full attention accuracy. Unlike fixed sparse patterns, the learned sparsity adapts to document structure and task requirements. We expect 3-4x speedup on documents over 8K tokens with minimal accuracy loss. The scoring network provides interpretability into which long-range dependencies matter most.",
+    "source_llm": "codex"
+  },
+  {
+    "title": "Cross-Layer LoRA with Attention Routing",
+    "motivation": "Standard LoRA applies independent adapters to each transformer layer, but this ignores potential synergies between layers. Some layer combinations may be more important for adaptation than others. Additionally, early layers capture general features while later layers encode task-specific patterns, suggesting different adaptation strategies may be optimal at different depths.",
+    "methodology": "Instead of independent per-layer adapters, we introduce cross-layer LoRA where adapter outputs from layer i can influence adapters at layer i+1. We use a learned attention routing mechanism that determines how much each layer's adapter should attend to previous layers' adaptations. The routing weights are trained jointly with the LoRA parameters. We also experiment with depth-dependent rank allocation where early layers use lower ranks (since they require less task-specific adaptation) and later layers use higher ranks.",
+    "expected_contribution": "By enabling adapters to share information across layers, we hypothesize 8-12% improvement over standard LoRA on complex reasoning tasks that require multi-hop inference. The attention routing provides interpretability into how task adaptation flows through the network. The depth-dependent rank allocation should maintain the same total parameter count while better matching adaptation capacity to layer-specific needs.",
+    "source_llm": "codex"
+  }
+]
+```
+
+These ideas focus on addressing the computational limitations of current transformer architectures while maintaining or improving task performance. The first idea tackles the efficiency bottleneck of attention for long sequences, while the second idea improves the effectiveness of parameter-efficient fine-tuning by enabling cross-layer information flow.
+
+Both ideas are feasible with current infrastructure and could be implemented using standard deep learning frameworks (PyTorch, JAX). The adaptive sparse attention would require implementing a custom attention kernel, but could build on existing Flash Attention code. The cross-layer LoRA is primarily a modeling change that works with existing LoRA implementations.
+
+I would recommend starting with the adaptive sparse attention idea as it addresses a more fundamental bottleneck (quadratic attention complexity) and the impact could be broader across different model architectures and tasks.

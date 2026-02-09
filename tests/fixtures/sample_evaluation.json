@@ -1,0 +1,171 @@
+[
+  {
+    "idea_title": "Adaptive Rank LoRA with Layer-Wise Importance Scoring",
+    "overall_score": 7.8,
+    "criteria_scores": {
+      "originality": 8.0,
+      "feasibility": 7.5,
+      "impact": 8.0,
+      "timeliness": 7.5
+    },
+    "similar_papers": [
+      {
+        "id": "s2:a6cb366736791bcccc5c8639de5a8f9636bf87e8",
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "similarity": "Extends the base LoRA methodology with dynamic rank allocation. The core mechanism is novel but builds incrementally on established PEFT techniques."
+      }
+    ],
+    "justification": "The idea addresses a real limitation of LoRA (uniform rank allocation) with a practical solution. Layer-wise importance scoring is technically sound and feasible to implement. The expected 5-15% improvement is realistic given the parameter budget remains fixed. Strong originality for identifying this specific inefficiency. Feasibility is high since it requires only gradient statistics collection during calibration. Impact is moderate to high within the PEFT community. Timeliness is good as LoRA adoption is currently accelerating."
+  },
+  {
+    "idea_title": "Constitutional Attention: Learning Sparse Patterns Through RLHF",
+    "overall_score": 6.5,
+    "criteria_scores": {
+      "originality": 8.5,
+      "feasibility": 5.0,
+      "impact": 7.5,
+      "timeliness": 6.0
+    },
+    "similar_papers": [
+      {
+        "id": "openalex:W4367812415",
+        "title": "Constitutional AI: Harmlessness from AI Feedback",
+        "similarity": "Applies Constitutional AI principles to attention mechanism design. Novel cross-domain application but RLHF training for attention patterns is technically challenging."
+      },
+      {
+        "id": "openalex:W4285008792",
+        "title": "Flash Attention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "similarity": "Addresses efficiency in attention computation but through IO optimization rather than learned sparsity. Complementary approaches to the same problem."
+      }
+    ],
+    "justification": "Highly original idea combining two separate research directions. However, feasibility concerns are significant: RLHF for attention patterns requires careful reward modeling to balance accuracy and efficiency, and training stability may be challenging. The learned patterns would need extensive validation to ensure they generalize across contexts. Impact could be substantial if the technical challenges are overcome. Timeliness is moderate; the field is exploring various sparsity approaches but RLHF for structural learning is still emerging."
+  },
+  {
+    "idea_title": "Hierarchical RAG for Book-Length Document Understanding",
+    "overall_score": 8.2,
+    "criteria_scores": {
+      "originality": 7.5,
+      "feasibility": 8.5,
+      "impact": 8.5,
+      "timeliness": 8.5
+    },
+    "similar_papers": [
+      {
+        "id": "arxiv:2403.05530",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "similarity": "Extends RAG to very long documents with hierarchical structure. The base RAG framework exists but multi-scale retrieval for 100K+ tokens is a clear gap."
+      }
+    ],
+    "justification": "Addresses a well-documented gap (long-document RAG) with a principled solution. Hierarchical structure is intuitive and technically feasible using existing components (embeddings, attention, retrieval). The 10-20% accuracy improvement claim is realistic given the structured approach to context preservation. High impact potential since long-document understanding is critical for many applications (legal, research, code). Excellent timeliness as context windows are expanding rapidly and RAG remains a hot topic. Strong execution feasibility with clear engineering path."
+  },
+  {
+    "idea_title": "Flash-LoRA: Fusing Efficient Attention with Parameter-Efficient Fine-Tuning",
+    "overall_score": 7.5,
+    "criteria_scores": {
+      "originality": 6.5,
+      "feasibility": 8.5,
+      "impact": 7.5,
+      "timeliness": 7.5
+    },
+    "similar_papers": [
+      {
+        "id": "openalex:W4285008792",
+        "title": "Flash Attention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "similarity": "Builds directly on Flash Attention by integrating with LoRA. The engineering integration is novel but combines two existing techniques rather than inventing new mechanisms."
+      },
+      {
+        "id": "s2:a6cb366736791bcccc5c8639de5a8f9636bf87e8",
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "similarity": "Combines Flash Attention with LoRA. Both are established techniques; the integration is valuable but incremental in terms of research novelty."
+      }
+    ],
+    "justification": "Solid engineering contribution addressing a practical need (long-context fine-tuning on limited hardware). Lower originality since it combines two existing techniques, but the integration is non-trivial and valuable. Feasibility is high given both components are proven. Impact is moderate but real—democratizing long-context fine-tuning would enable new research. Timeliness is good as interest in long-context models is growing. This is more of an engineering/tools contribution than a fundamental research advance, but such work is important for the field."
+  },
+  {
+    "idea_title": "Multi-Modal Chain-of-Thought with Vision-Language Verification",
+    "overall_score": 7.9,
+    "criteria_scores": {
+      "originality": 8.5,
+      "feasibility": 7.0,
+      "impact": 8.5,
+      "timeliness": 8.0
+    },
+    "similar_papers": [
+      {
+        "id": "s2:e33b974f44e0f43c80023c1fc1935e0821901255",
+        "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+        "similarity": "Extends chain-of-thought to multimodal settings with vision-language verification. The verification loop for consistency checking is a novel addition to CoT methodology."
+      },
+      {
+        "id": "arxiv:2103.14030",
+        "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+        "similarity": "Vision transformers provide the foundation for vision-language reasoning. This work builds on VLM capabilities to enable structured multimodal reasoning."
+      }
+    ],
+    "justification": "Strong originality in extending CoT to truly integrated multimodal reasoning with verification. Feasibility requires capable vision-language models (which exist) but the verification mechanism needs careful design to avoid false positives. The 30-40% hallucination reduction is ambitious but plausible given consistency checking. High impact potential for applications requiring visual reasoning (scientific diagrams, medical imaging, spatial tasks). Excellent timeliness as multimodal models are rapidly advancing. Some implementation challenges around generating and verifying visual reasoning steps."
+  },
+  {
+    "idea_title": "Attention Pattern Distillation for Model Compression",
+    "overall_score": 7.2,
+    "criteria_scores": {
+      "originality": 7.5,
+      "feasibility": 7.5,
+      "impact": 7.0,
+      "timeliness": 7.0
+    },
+    "similar_papers": [
+      {
+        "id": "s2:204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+        "title": "Attention is All You Need",
+        "similarity": "Leverages the importance of attention patterns for knowledge transfer. Extends standard distillation by explicitly matching attention distributions."
+      },
+      {
+        "id": "s2:df2b0e26d0599ce3e70df8a9da02e51594e0e992",
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "similarity": "BERT distillation (DistilBERT) focused on hidden states and outputs. This work adds attention pattern matching as an additional supervision signal."
+      }
+    ],
+    "justification": "Good originality in targeting attention patterns for distillation rather than just outputs. Feasibility is reasonable—optimal transport for head alignment is complex but has precedent. The 3-7% improvement is realistic and valuable for production deployments. Impact is moderate; distillation is well-studied so incremental improvements face high bars. Timeliness is solid as model compression remains important for deployment. The importance-weighting mechanism for heads is a nice detail that should improve results."
+  },
+  {
+    "idea_title": "Dynamic Context Window Adaptation via Learned Compression",
+    "overall_score": 8.0,
+    "criteria_scores": {
+      "originality": 8.5,
+      "feasibility": 7.0,
+      "impact": 8.5,
+      "timeliness": 8.0
+    },
+    "similar_papers": [
+      {
+        "id": "s2:6b85b63579a916f705a8e10a49bd8d849d91b1fc",
+        "title": "Language Models are Few-Shot Learners",
+        "similarity": "GPT-3 demonstrated value of large context windows but uses fixed size. This work makes context windows adaptive based on input complexity."
+      }
+    ],
+    "justification": "Highly original approach to context window efficiency. The insight that most inputs don't need maximum capacity is correct and underexploited. Feasibility challenges include training the compression model to be content-aware without losing important information, and ensuring the compressed representation integrates properly with the main model. The 40-60% cost reduction is aggressive but plausible for mixed workloads. High impact potential given the cost of long-context models. Excellent timeliness as 100K+ token models are becoming available but are expensive to deploy. This could be a key enabler for practical adoption."
+  },
+  {
+    "idea_title": "Retrieval-Augmented Parameter-Efficient Fine-Tuning",
+    "overall_score": 7.6,
+    "criteria_scores": {
+      "originality": 7.5,
+      "feasibility": 8.0,
+      "impact": 7.5,
+      "timeliness": 7.5
+    },
+    "similar_papers": [
+      {
+        "id": "arxiv:2403.05530",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "similarity": "Combines RAG with parameter-efficient fine-tuning. RAG typically operates at inference time; this work integrates retrieval into the training loop."
+      },
+      {
+        "id": "s2:a6cb366736791bcccc5c8639de5a8f9636bf87e8",
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "similarity": "Uses LoRA as the PEFT method but augments training with retrieval. The combination is novel though both components are established."
+      }
+    ],
+    "justification": "Solid originality in combining retrieval with fine-tuning rather than treating them as alternatives. Feasibility is good since both retrieval and LoRA are well-understood; the main challenge is designing the training loop to effectively leverage retrieved examples. Impact is significant for low-resource domains where this could reduce data requirements by 10x. Timeliness is strong as few-shot learning and PEFT are both active areas. The idea elegantly bridges two separate approaches to adaptation. Execution risk is moderate; needs careful retrieval corpus design and training procedure."
+  }
+]

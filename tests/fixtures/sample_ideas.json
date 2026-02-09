@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Adaptive Rank LoRA with Layer-Wise Importance Scoring",
+    "motivation": "Current LoRA implementations use fixed rank across all transformer layers, but different layers may require different adaptation capacities. Early layers capture low-level features while later layers encode task-specific semantics. A uniform rank allocation is likely suboptimal and wastes parameters.",
+    "methodology": "We propose computing layer-wise importance scores based on gradient magnitude and activation variance during a short calibration phase. These scores guide dynamic rank allocation: high-importance layers receive higher ranks while low-importance layers use minimal ranks. The total parameter budget remains constant, but distribution adapts to the task.",
+    "expected_contribution": "This approach could improve adaptation quality by 5-15% on complex reasoning tasks while maintaining the same parameter budget as standard LoRA. It would also provide interpretability into which layers are most critical for specific task adaptations.",
+    "source_llm": "claude"
+  },
+  {
+    "title": "Constitutional Attention: Learning Sparse Patterns Through RLHF",
+    "motivation": "Efficient attention mechanisms typically use hand-designed sparsity patterns (local, strided, global), but optimal patterns likely vary by task and context. Meanwhile, Constitutional AI has shown success in using AI feedback to shape model behavior. These two trends have not been combined.",
+    "methodology": "Train attention layers to learn task-specific sparsity patterns using reinforcement learning from human feedback (RLHF). The reward model scores attention patterns based on both task performance and computational efficiency. Patterns that maintain accuracy while reducing attended tokens receive higher rewards. The model learns which tokens are truly necessary for each attention head.",
+    "expected_contribution": "Could achieve 2-3x speedup on long-context tasks compared to full attention while preserving 95%+ of task accuracy. The learned patterns would be interpretable and could reveal which linguistic relationships matter most for different NLP tasks.",
+    "source_llm": "claude"
+  },
+  {
+    "title": "Hierarchical RAG for Book-Length Document Understanding",
+    "motivation": "Current RAG systems struggle with documents exceeding 100K tokens due to retrieval granularity issues. Chunk-based retrieval misses document structure (chapters, sections) and cross-chunk dependencies. There is no systematic framework for multi-scale retrieval in very long documents.",
+    "methodology": "Build a hierarchical retrieval system with three levels: document-level (chapter summaries), section-level (paragraph clusters), and chunk-level (sentences). Query routing determines which level to query based on question type. Cross-level attention allows fine-grained chunks to attend to their containing section summaries, preserving context.",
+    "expected_contribution": "Improved accuracy on long-document QA benchmarks by 10-20% compared to flat chunking approaches. The hierarchical structure naturally handles questions requiring both broad context and specific details. Could enable practical RAG over entire books or codebases.",
+    "source_llm": "codex"
+  },
+  {
+    "title": "Flash-LoRA: Fusing Efficient Attention with Parameter-Efficient Fine-Tuning",
+    "motivation": "Flash Attention and LoRA address orthogonal efficiency dimensions (compute/memory vs parameters), but no work systematically combines them. Fine-tuning large models on long-context tasks requires both efficient attention and parameter efficiency, yet practitioners must implement these separately.",
+    "methodology": "Develop an integrated framework that applies LoRA adapters specifically to the attention projection layers while using Flash Attention kernels for the attention computation itself. Optimize the forward and backward passes jointly to minimize memory transfers. Create a unified API that handles both optimizations transparently.",
+    "expected_contribution": "Enable fine-tuning 70B+ parameter models on sequences up to 128K tokens using a single 80GB GPU. This democratizes long-context fine-tuning for researchers without massive compute resources. The integrated approach should be 3-5x more memory-efficient than applying optimizations separately.",
+    "source_llm": "codex"
+  },
+  {
+    "title": "Multi-Modal Chain-of-Thought with Vision-Language Verification",
+    "motivation": "Chain-of-thought prompting works well for text-only reasoning but struggles with problems requiring visual understanding (diagrams, charts, spatial reasoning). Vision-language models like GPT-4V exist but lack structured reasoning frameworks that leverage both modalities.",
+    "methodology": "Extend chain-of-thought prompting to generate interleaved text and image references. Each reasoning step can reference specific regions in input images or generate intermediate visualizations. A vision-language verification model checks consistency between textual reasoning and visual evidence, flagging contradictions for revision.",
+    "expected_contribution": "Significant improvements on multimodal reasoning benchmarks requiring diagram understanding, geometric reasoning, and chart interpretation. The verification step would reduce hallucination rates by 30-40% by catching visual-textual inconsistencies. Creates a template for systematic multimodal reasoning.",
+    "source_llm": "gemini"
+  },
+  {
+    "title": "Attention Pattern Distillation for Model Compression",
+    "motivation": "Knowledge distillation typically focuses on output logits or hidden states, but attention patterns encode important structural information about linguistic relationships. Large models learn sophisticated attention patterns that smaller models struggle to replicate, limiting compression ratios.",
+    "methodology": "Add a distillation loss that explicitly matches attention patterns between teacher and student models. Use optimal transport to align attention heads across models of different sizes. Weight heads by their importance scores (computed via gradient-based attribution) so critical patterns are preserved while less important ones can diverge.",
+    "expected_contribution": "Improve student model quality by 3-7% across various NLP tasks compared to standard distillation. Particularly beneficial for tasks requiring long-range dependencies (coreference, document classification) where attention patterns are most informative. Enables more aggressive compression ratios while maintaining accuracy.",
+    "source_llm": "gemini"
+  },
+  {
+    "title": "Dynamic Context Window Adaptation via Learned Compression",
+    "motivation": "Transformer models have fixed context windows that cannot adapt to input complexity. Simple inputs waste computation on large windows while complex inputs hit length limits. Recent long-context models (100K+ tokens) are expensive even when most inputs don't need the full capacity.",
+    "methodology": "Train a lightweight compression model that analyzes the input and predicts an optimal context window size. For inputs below the threshold, the model processes normally. For longer inputs, the compression model identifies and condenses low-information regions (boilerplate, repetition) while preserving semantically dense sections at full resolution. The compression rate adapts to content complexity.",
+    "expected_contribution": "Reduce average computational cost by 40-60% on mixed-length workloads while maintaining accuracy on long-context tasks. The learned compression would be content-aware rather than using fixed heuristics like truncation or uniform summarization. Could make long-context models practical for production deployment.",
+    "source_llm": "ollama"
+  },
+  {
+    "title": "Retrieval-Augmented Parameter-Efficient Fine-Tuning",
+    "motivation": "Parameter-efficient fine-tuning methods like LoRA require task-specific training data, but many specialized tasks have limited examples. Retrieval-augmented generation works well for zero-shot scenarios but lacks the adaptation benefits of fine-tuning. No framework combines external knowledge retrieval with parameter-efficient adaptation.",
+    "methodology": "Augment LoRA training with retrieved examples from a large corpus of (task, solution) pairs. For each training instance, retrieve K similar examples and use them as additional context. The LoRA adapters learn both to solve the task and to effectively utilize retrieved context. At inference, the model can leverage both its adapted parameters and fresh retrieval.",
+    "expected_contribution": "Achieve strong performance on specialized tasks with 10-100 training examples by effectively leveraging retrieval. Particularly valuable for rapidly evolving domains where training data is scarce but related examples exist. Could reduce the data requirements for task adaptation by an order of magnitude.",
+    "source_llm": "ollama"
+  }
+]
