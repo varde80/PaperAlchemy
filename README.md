@@ -76,9 +76,67 @@ ollama pull llama3.2
 
 ## 사용법
 
-### Claude Code에서 실행
+### 방법 1: 이 저장소에서 직접 실행 (기본)
 
-Claude Code 환경에서 다음 명령어를 실행합니다:
+PaperAlchemy 디렉토리에서 Claude Code를 열고 슬래시 커맨드를 실행합니다:
+
+```bash
+cd PaperAlchemy
+claude  # Claude Code 실행
+```
+
+```
+/research-idea "attention mechanisms in NLP"
+```
+
+### 방법 2: 다른 프로젝트에서 사용 (프로젝트 커맨드)
+
+기존 프로젝트에 PaperAlchemy 슬래시 커맨드를 추가할 수 있습니다:
+
+```bash
+# 1. PaperAlchemy 클론 (아직 하지 않았다면)
+git clone https://github.com/varde80/PaperAlchemy.git ~/PaperAlchemy
+
+# 2. 대상 프로젝트에 .claude/commands 디렉토리 생성
+mkdir -p /path/to/your-project/.claude/commands
+
+# 3. 슬래시 커맨드 파일 심볼릭 링크
+ln -s ~/PaperAlchemy/.claude/commands/research-idea.md \
+      /path/to/your-project/.claude/commands/research-idea.md
+
+# 4. 대상 프로젝트에서 tools/, prompts/ 심볼릭 링크
+ln -s ~/PaperAlchemy/tools /path/to/your-project/tools
+ln -s ~/PaperAlchemy/prompts /path/to/your-project/prompts
+```
+
+이제 대상 프로젝트에서 `/research-idea "주제"` 를 사용할 수 있습니다.
+
+### 방법 3: 모든 프로젝트에서 사용 (글로벌 커맨드)
+
+Claude Code는 `~/.claude/commands/` 에 위치한 커맨드를 모든 프로젝트에서 사용할 수 있습니다:
+
+```bash
+# 1. PaperAlchemy 클론 (아직 하지 않았다면)
+git clone https://github.com/varde80/PaperAlchemy.git ~/PaperAlchemy
+
+# 2. 글로벌 커맨드 디렉토리에 심볼릭 링크
+mkdir -p ~/.claude/commands
+ln -s ~/PaperAlchemy/.claude/commands/research-idea.md \
+      ~/.claude/commands/research-idea.md
+
+# 3. Python 의존성 설치 (글로벌)
+pip install -r ~/PaperAlchemy/tools/requirements.txt
+
+# 4. 환경 변수 설정
+cp ~/PaperAlchemy/.env.example ~/PaperAlchemy/.env
+# .env 파일 편집하여 API 키 입력
+```
+
+> **참고**: 글로벌 커맨드로 등록하면 어느 디렉토리에서든 `/research-idea "주제"` 를 실행할 수 있습니다.
+> 단, `tools/`와 `prompts/` 경로가 PaperAlchemy 설치 위치를 기준으로 참조되므로,
+> 슬래시 커맨드 파일 내 경로가 절대 경로인지 확인하거나 PaperAlchemy 디렉토리에서 실행하세요.
+
+### 실행 예시
 
 ```
 /research-idea "attention mechanisms in NLP"
