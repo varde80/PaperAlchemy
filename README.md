@@ -4,17 +4,20 @@ AI 멀티 에이전트 기반 연구 아이디어 생성 시스템
 
 ## 개요
 
-PaperAlchemy는 연구 주제를 입력하면 4개 LLM(Claude, Codex, Gemini, Ollama)이 협력하여 최신 논문을 분석하고 혁신적인 연구 아이디어를 생성하는 시스템입니다.
+PaperAlchemy는 연구 주제를 입력하면 AI가 최신 논문을 분석하고 혁신적인 연구 아이디어를 생성하는 Claude Code 슬래시 커맨드입니다.
 
 3개 학술 논문 데이터베이스(Semantic Scholar, arXiv, OpenAlex)를 통합 검색하여 가장 관련성 높은 논문들을 수집하고, AI 기반 평가를 통해 독창성, 실현가능성, 영향력, 시의성을 종합적으로 평가한 후 자동으로 연구 계획서 초안을 생성합니다.
 
+**Claude Code만 있으면 바로 사용 가능**하며, Codex CLI, Gemini CLI, Ollama를 추가로 연결하면 다양한 LLM의 관점을 활용한 앙상블 아이디어 생성이 가능합니다.
+
 ## 특징
 
-- **4개 LLM 앙상블 아이디어 생성**: Claude, Codex, Gemini, Ollama의 다양한 사고방식을 활용하여 창의적이고 실현 가능한 아이디어 도출
+- **Claude Code만으로 완전 동작**: 추가 LLM 없이도 5단계 파이프라인이 완전히 동작
+- **멀티 LLM 앙상블 (선택)**: Codex CLI, Gemini CLI, Ollama를 추가하면 최대 4개 LLM의 다양한 관점 활용
+- **대화형 설정**: `/setup` 커맨드로 LLM 자동 감지 및 API 키 설정을 대화형으로 진행
 - **3개 논문 DB 통합 검색**: Semantic Scholar, arXiv, OpenAlex에서 동시에 검색하여 중복 제거 후 관련성 순으로 정렬
 - **AI 기반 참신성 평가**: 독창성, 실현가능성, 영향력, 시의성 4가지 기준으로 각 아이디어를 종합 평가
-- **자동 연구 계획서 생성**: 최고 점수 아이디어를 바탕으로 배경, 목표, 방법, 기대효과를 포함한 완성도 높은 연구 계획서 초안 자동 생성
-- **완전 무료**: Claude Code 구독, Python, Ollama만 있으면 추가 비용 없음
+- **자동 연구 계획서 생성**: 최고 점수 아이디어를 바탕으로 완성도 높은 연구 계획서 초안 자동 생성
 
 ## 필요 조건
 
@@ -22,131 +25,76 @@ PaperAlchemy는 연구 주제를 입력하면 4개 LLM(Claude, Codex, Gemini, Ol
 - **Claude Code** (Claude Max 구독)
 - **Python 3.11+**
 
-### 선택
-- **Ollama** (로컬 LLM 사용 원할 경우)
+### 선택 (추가 LLM)
+- **Codex CLI** (`npm install -g @openai/codex`) - ChatGPT Pro/Plus 구독
+- **Gemini CLI** (`npm install -g @google/gemini-cli`) - 무료
+- **Ollama** (https://ollama.ai) - 로컬 실행, 무료
 
-## 설치
-
-### 1단계: 저장소 클론
+## 빠른 시작
 
 ```bash
-git clone https://github.com/your-username/PaperAlchemy.git
+# 1. 저장소 클론
+git clone https://github.com/varde80/PaperAlchemy.git
 cd PaperAlchemy
+
+# 2. Claude Code에서 대화형 설정
+claude
+/setup
+
+# 3. 연구 아이디어 생성!
+/research-idea "attention mechanisms in NLP"
 ```
 
-### 2단계: Python 의존성 설치
+`/setup`은 Python 의존성 설치, API 키 설정, 추가 LLM 자동 감지를 대화형으로 안내합니다.
+
+## 수동 설치
+
+`/setup` 대신 수동으로 설정하려면:
 
 ```bash
+git clone https://github.com/varde80/PaperAlchemy.git
+cd PaperAlchemy
 pip install -r tools/requirements.txt
-```
-
-### 3단계: 환경 설정
-
-`.env.example`을 복사하여 `.env` 파일을 생성합니다:
-
-```bash
 cp .env.example .env
-```
-
-`.env` 파일을 편집하여 필요한 API 키를 설정합니다:
-
-```env
-# [필수] OpenAlex API 키 (무료, 2026-02-13부터 필수)
-OPENALEX_API_KEY=your_api_key_here
-
-# [선택] Semantic Scholar API 키 (무료, rate limit 확보용)
-SEMANTIC_SCHOLAR_API_KEY=your_api_key_here
-
-# [선택] Ollama 서버 주소 (기본값: http://localhost:11434)
-OLLAMA_BASE_URL=http://localhost:11434
-
-# [선택] Ollama 모델 이름 (기본값: llama3.2)
-OLLAMA_MODEL=llama3.2
-```
-
-### 4단계: (선택) Ollama 설치 및 모델 다운로드
-
-Ollama를 사용하려면 먼저 [Ollama 공식 사이트](https://ollama.ai)에서 설치합니다.
-
-그 후 모델을 다운로드합니다:
-
-```bash
-ollama pull llama3.2
+# .env 파일을 편집하여 API 키 입력
 ```
 
 ## 사용법
 
-### 방법 1: 이 저장소에서 직접 실행 (기본)
+### 기본 사용
 
 PaperAlchemy 디렉토리에서 Claude Code를 열고 슬래시 커맨드를 실행합니다:
 
-```bash
-cd PaperAlchemy
-claude  # Claude Code 실행
-```
-
 ```
 /research-idea "attention mechanisms in NLP"
+/research-idea "graph neural networks for drug discovery"
+/research-idea "self driving lab for materials science"
 ```
 
-### 방법 2: 다른 프로젝트에서 사용 (프로젝트 커맨드)
-
-기존 프로젝트에 PaperAlchemy 슬래시 커맨드를 추가할 수 있습니다:
+### 다른 프로젝트에서 사용 (심볼릭 링크)
 
 ```bash
-# 1. PaperAlchemy 클론 (아직 하지 않았다면)
-git clone https://github.com/varde80/PaperAlchemy.git ~/PaperAlchemy
-
-# 2. 대상 프로젝트에 .claude/commands 디렉토리 생성
+# 대상 프로젝트에 커맨드 및 리소스 링크
 mkdir -p /path/to/your-project/.claude/commands
-
-# 3. 슬래시 커맨드 파일 심볼릭 링크
 ln -s ~/PaperAlchemy/.claude/commands/research-idea.md \
       /path/to/your-project/.claude/commands/research-idea.md
-
-# 4. 대상 프로젝트에서 tools/, prompts/ 심볼릭 링크
+ln -s ~/PaperAlchemy/.claude/commands/setup.md \
+      /path/to/your-project/.claude/commands/setup.md
 ln -s ~/PaperAlchemy/tools /path/to/your-project/tools
 ln -s ~/PaperAlchemy/prompts /path/to/your-project/prompts
 ```
 
-이제 대상 프로젝트에서 `/research-idea "주제"` 를 사용할 수 있습니다.
-
-### 방법 3: 모든 프로젝트에서 사용 (글로벌 커맨드)
-
-Claude Code는 `~/.claude/commands/` 에 위치한 커맨드를 모든 프로젝트에서 사용할 수 있습니다:
+### 글로벌 커맨드 등록
 
 ```bash
-# 1. PaperAlchemy 클론 (아직 하지 않았다면)
-git clone https://github.com/varde80/PaperAlchemy.git ~/PaperAlchemy
-
-# 2. 글로벌 커맨드 디렉토리에 심볼릭 링크
 mkdir -p ~/.claude/commands
 ln -s ~/PaperAlchemy/.claude/commands/research-idea.md \
       ~/.claude/commands/research-idea.md
-
-# 3. Python 의존성 설치 (글로벌)
-pip install -r ~/PaperAlchemy/tools/requirements.txt
-
-# 4. 환경 변수 설정
-cp ~/PaperAlchemy/.env.example ~/PaperAlchemy/.env
-# .env 파일 편집하여 API 키 입력
+ln -s ~/PaperAlchemy/.claude/commands/setup.md \
+      ~/.claude/commands/setup.md
 ```
 
-> **참고**: 글로벌 커맨드로 등록하면 어느 디렉토리에서든 `/research-idea "주제"` 를 실행할 수 있습니다.
-> 단, `tools/`와 `prompts/` 경로가 PaperAlchemy 설치 위치를 기준으로 참조되므로,
-> 슬래시 커맨드 파일 내 경로가 절대 경로인지 확인하거나 PaperAlchemy 디렉토리에서 실행하세요.
-
-### 실행 예시
-
-```
-/research-idea "attention mechanisms in NLP"
-```
-
-또는
-
-```
-/research-idea "graph neural networks for drug discovery"
-```
+> **참고**: 글로벌 커맨드 사용 시 PaperAlchemy 디렉토리에서 실행하거나, 경로가 올바르게 참조되는지 확인하세요.
 
 ### 출력
 
@@ -156,7 +104,7 @@ cp ~/PaperAlchemy/.env.example ~/PaperAlchemy/.env
 output/20260209_120000_attention/
 ├── papers.json              # 수집된 논문 데이터
 ├── analysis.json            # 트렌드 및 갭 분석 결과
-├── raw_ideas.json           # 4개 LLM이 생성한 원본 아이디어
+├── raw_ideas.json           # LLM이 생성한 원본 아이디어
 ├── evaluated_ideas.json     # 참신성 평가가 적용된 아이디어
 ├── proposal.md              # 최종 연구 계획서
 └── summary.md               # 실행 요약 보고서
@@ -177,15 +125,17 @@ PaperAlchemy는 5단계 파이프라인으로 구성됩니다:
 - 미충족된 연구 갭(3-5개) 도출
 - 각 트렌드에 대한 모멘텀 지표 계산
 
-### Step 3: 아이디어 생성 (병렬 4-LLM)
-- **Claude**: 체계적이고 논리적인 아이디어 생성
-- **Codex**: 구현 관점에서의 기술적 혁신
-- **Gemini**: 다양한 분야 간 통합적 관점
-- **Ollama**: 오픈소스 LLM 기반 대안적 아이디어
-- 4개 LLM의 결과를 병합하여 중복 제거
+### Step 3: 아이디어 생성 (병렬 멀티 LLM)
+- **Claude만 사용 시**: 2개 서브에이전트가 서로 다른 프롬프트(체계적/비판적)로 다양성 확보
+- **추가 LLM 활성화 시**: 활성화된 LLM이 병렬로 아이디어 생성
+  - **Claude**: 체계적이고 논리적인 아이디어
+  - **Codex** (선택): 구현 관점에서의 기술적 혁신
+  - **Gemini** (선택): 다양한 분야 간 통합적 관점
+  - **Ollama** (선택): 오픈소스 LLM 기반 대안적 아이디어
+- 모든 LLM의 결과를 병합하여 중복 제거
 
 ### Step 4: 참신성 평가
-- Gemini가 모든 아이디어를 평가
+- Gemini가 활성화된 경우 1M 토큰 컨텍스트로 평가, 아닌 경우 Claude가 직접 평가
 - 각 아이디어에 4가지 점수 부여:
   - **독창성(Originality)**: 기존 연구와의 차별점
   - **실현가능성(Feasibility)**: 리소스와 기술로 달성 가능성
@@ -227,34 +177,36 @@ PaperAlchemy/
 │   └── proposal.md              # 연구 계획서 작성 지시사항
 ├── .claude/
 │   └── commands/
-│       └── research-idea.md     # Claude Code 커맨드 정의
+│       ├── research-idea.md     # 연구 아이디어 생성 파이프라인
+│       └── setup.md             # 대화형 초기 설정
 ├── tests/                        # 테스트 파일
 └── output/                       # 실행 결과 저장 (git 무시)
 ```
 
-## LLM 역할 설명
+## LLM 구성
 
-각 LLM은 고유한 강점으로 다양한 관점의 아이디어를 제공합니다:
+### Claude Code만 사용 (기본)
 
-| LLM | 강점 | 아이디어 특성 |
-|-----|------|------------|
-| **Claude** | 논리적 추론, 체계적 사고 | 기존 방법의 체계적 확장, 방법론 융합 |
-| **Codex** | 코드 생성, 구현 중심 | 기술적 혁신, 프로토콜 설계 |
-| **Gemini** | 대규모 컨텍스트, 다학제 통합 | 분야 간 교차 융합, 창의적 조합 |
-| **Ollama** | 오픈소스, 다양한 모델 지원 | 산업 친화적, 재현 가능한 아이디어 |
+추가 설치 없이 Claude가 2개의 서로 다른 관점(체계적 접근 + 비판적 접근)으로 아이디어를 생성합니다.
+
+### 추가 LLM 연결 (선택)
+
+`/setup`에서 자동으로 감지하거나 `config.json`을 직접 편집하여 활성화할 수 있습니다.
+
+| LLM | 설치 | 구독 | 아이디어 특성 |
+|-----|------|------|------------|
+| **Claude** (필수) | Claude Code | Claude Max | 체계적 확장, 방법론 융합 |
+| **Codex CLI** | `npm i -g @openai/codex` | ChatGPT Pro/Plus | 기술적 혁신, 구현 중심 |
+| **Gemini CLI** | `npm i -g @google/gemini-cli` | 무료 | 분야 간 교차 융합, 1M 컨텍스트 |
+| **Ollama** | https://ollama.ai | 무료 (로컬) | 산업 친화적, 재현 가능 |
 
 ## 비용
 
-**모든 비용이 0입니다.** 다음과 같은 이유로 추가 구독료가 필요하지 않습니다:
-
-- **Claude**: Claude Max 구독에 포함된 Claude API 사용
-- **Codex**: 기존 OpenAI 구독 활용 (또는 무료 API 티어)
-- **Gemini**: Google의 무료 API 티어 활용
-- **Ollama**: 완전 오픈소스, 로컬 실행
-- **논문 DB**:
-  - Semantic Scholar: 무료 API
-  - arXiv: 무료 API
-  - OpenAlex: 무료 API (API 키 필수)
+- **Claude Code**: Claude Max 구독에 포함 (필수)
+- **Codex CLI**: 기존 OpenAI 구독 활용
+- **Gemini CLI**: 무료
+- **Ollama**: 무료 (로컬 실행)
+- **논문 DB**: 모두 무료 API (Semantic Scholar, arXiv, OpenAlex)
 
 ## 자주 묻는 질문 (FAQ)
 
@@ -262,9 +214,9 @@ PaperAlchemy/
 
 https://openalex.org/api-key 에서 이메일 주소만으로 무료 발급 가능합니다. 2026-02-13부터는 필수입니다.
 
-### Q2: Ollama 없이도 사용 가능한가요?
+### Q2: Claude Code만으로 사용 가능한가요?
 
-네, 가능합니다. Ollama는 선택사항입니다. Ollama를 설치하지 않으면 Claude, Codex, Gemini 3개 LLM의 아이디어만 생성됩니다.
+네, Claude Code만 있으면 모든 기능이 동작합니다. Codex, Gemini, Ollama는 선택적으로 추가하면 아이디어의 다양성이 높아집니다.
 
 ### Q3: Rate limit에 걸리면 어떻게 하나요?
 
