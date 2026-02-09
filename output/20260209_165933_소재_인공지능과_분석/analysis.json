@@ -1,0 +1,101 @@
+{
+  "topic": "소재 인공지능과 분석 기술 고도화 (Materials Science AI and Advanced Characterization)",
+  "papers_analyzed": 30,
+  "trends": [
+    {
+      "id": 1,
+      "name": "Generative Models for Materials Discovery",
+      "direction": "rising",
+      "description": "GANs, VAEs, and diffusion models are increasingly used for inverse design and materials generation. Recent reviews (2025) highlight rapid adoption but also critical limitations in synthesizability.",
+      "key_papers": ["Artificial Intelligence and Generative Models for Materials Discovery -- A Review", "An Image-Driven Machine Learning Method for Microstructure Characterization in Metal Additive Manufacturing: Generative Adversarial Network"]
+    },
+    {
+      "id": 2,
+      "name": "AI-Driven Microstructure Characterization",
+      "direction": "rising",
+      "description": "CNNs, GANs, and deep learning for automated analysis of SEM/TEM/optical microscopy images. Focus on grain segmentation, phase identification, and defect detection with >95% accuracy.",
+      "key_papers": ["The Role of Artificial Intelligence in Microstructural Characterization of Ferrous Materials", "Materials characterization: Can artificial intelligence be used to address reproducibility challenges?"]
+    },
+    {
+      "id": 3,
+      "name": "Autonomous Laboratories and Closed-Loop Systems",
+      "direction": "rising",
+      "description": "Integration of high-throughput screening, active learning, and robotic experimentation for self-driving material discovery laboratories.",
+      "key_papers": ["Integration of materials science and artificial intelligence: From high-throughput screening to autonomous laboratories", "Artificial Intelligence for Materials Discovery, Development, and Optimization"]
+    },
+    {
+      "id": 4,
+      "name": "Materials Intelligence Ecosystems",
+      "direction": "stable",
+      "description": "Development of shared databases, standardized representations, and collaborative platforms. Growing recognition of data infrastructure as a bottleneck.",
+      "key_papers": ["Emerging materials intelligence ecosystems propelled by machine learning", "The Future of Material Scientists in an Age of Artificial Intelligence"]
+    }
+  ],
+  "gaps": [
+    {
+      "id": 1,
+      "name": "Data Scarcity and Labeling Bottleneck",
+      "confidence": 0.95,
+      "description": "Most materials AI methods require large labeled datasets that are expensive to generate. Few-shot and self-supervised approaches remain underexplored in materials science.",
+      "evidence_papers": ["The Role of Artificial Intelligence in Microstructural Characterization of Ferrous Materials", "Advancements and Applications of Artificial Intelligence and Machine Learning in Material Science"]
+    },
+    {
+      "id": 2,
+      "name": "Interpretability and Reproducibility Crisis",
+      "confidence": 0.90,
+      "description": "Black-box models achieve high accuracy but prevent scientists from extracting physical principles. Models trained on Dataset A fail on Dataset B due to hidden confounds.",
+      "evidence_papers": ["Physics-Inspired Interpretability Of Machine Learning Models", "Study on the Helpfulness of Explainable Artificial Intelligence", "The Future of Material Scientists in an Age of Artificial Intelligence"]
+    },
+    {
+      "id": 3,
+      "name": "Synthesizability Verification Gap",
+      "confidence": 0.85,
+      "description": "Generative models produce chemically valid but practically unsynthesizable materials. Post-hoc DFT validation wastes >90% of generated candidates. No reliable pre-generation filtering exists.",
+      "evidence_papers": ["Artificial Intelligence and Generative Models for Materials Discovery -- A Review", "Integration of materials science and artificial intelligence"]
+    },
+    {
+      "id": 4,
+      "name": "Multi-Scale Modeling Disconnect",
+      "confidence": 0.80,
+      "description": "Current approaches treat atomic, grain, and macroscale properties independently. No unified framework bridges DFT-level calculations to continuum-level mechanical properties.",
+      "evidence_papers": ["Machine learning for mechanical design of composite materials and composite structures", "Machine learning for molecular and materials science"]
+    }
+  ],
+  "methodologies": [
+    {
+      "id": 1,
+      "name": "Convolutional Neural Networks (CNNs) for Microscopy",
+      "description": "Image classification, segmentation, and feature extraction from SEM/TEM/optical microscopy images.",
+      "representative_papers": ["The Role of Artificial Intelligence in Microstructural Characterization of Ferrous Materials"],
+      "limitations": "Requires large labeled datasets; lacks physical interpretability"
+    },
+    {
+      "id": 2,
+      "name": "Graph Neural Networks (GNNs) for Molecular/Crystal Properties",
+      "description": "Message-passing networks operating on atomic graphs for property prediction and molecular generation.",
+      "representative_papers": ["Machine learning for molecular and materials science"],
+      "limitations": "Limited to single-scale representations; poor multi-scale bridging"
+    },
+    {
+      "id": 3,
+      "name": "Generative Adversarial Networks (GANs) for Materials Design",
+      "description": "Generative models for crystal structure, molecular, and microstructure generation/augmentation.",
+      "representative_papers": ["Artificial Intelligence and Generative Models for Materials Discovery -- A Review", "An Image-Driven Machine Learning Method for Microstructure Characterization in Metal Additive Manufacturing"],
+      "limitations": "Mode collapse; no synthesizability guarantees; training instability"
+    },
+    {
+      "id": 4,
+      "name": "Active Learning and Bayesian Optimization",
+      "description": "Sequential experimental design for efficient materials screening with uncertainty quantification.",
+      "representative_papers": ["Integration of materials science and artificial intelligence"],
+      "limitations": "Slow convergence; ignores measurement costs and instrument variability"
+    },
+    {
+      "id": 5,
+      "name": "Physics-Informed Machine Learning",
+      "description": "Embedding physical constraints (conservation laws, symmetries) into neural network architectures or loss functions.",
+      "representative_papers": ["Applied Artificial Intelligence in Materials Science and Material Design", "Physics-Inspired Interpretability Of Machine Learning Models"],
+      "limitations": "Difficult to encode complex multi-physics constraints; limited to well-characterized systems"
+    }
+  ]
+}

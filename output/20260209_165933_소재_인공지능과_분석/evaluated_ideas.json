@@ -1,0 +1,382 @@
+[
+  {
+    "title": "Chemical Type Systems",
+    "source": "gemini",
+    "originality": {
+      "score": 9.5,
+      "justification": "This proposal introduces a fundamentally new paradigm by bridging Programming Language Theory (PLT) and Computational Chemistry. Treating chemical synthesis as a 'compilation' problem with type safety and using SMT solvers (Z3) for verification is a radical departure from the dominant optimization/probabilistic approaches in materials informatics. It challenges the core assumption that synthesis prediction is best handled by statistical learning."
+    },
+    "feasibility": {
+      "score": 6.5,
+      "justification": "The core technologies (RDKit, Z3/CVC5) are open-source and mature. However, formalizing 'Chemical Type Theory' (encoding reaction rules as logical constraints) is a complex theoretical challenge requiring rare cross-disciplinary expertise. While computationally feasible (solvers are efficient), the 'knowledge engineering' effort to build the rule library is significant but achievable for a specialized team."
+    },
+    "impact": {
+      "score": 8.0,
+      "justification": "Solving the 'hallucination' problem in generative materials design with mathematical guarantees would be transformative. It moves the field from generating 'plausible' molecules to 'correct-by-construction' synthesis plans, potentially saving vast amounts of wasted experimental resources. The approach could redefine how valid materials are defined in silico."
+    },
+    "timeliness": {
+      "score": 8.5,
+      "justification": "Neuro-symbolic AI is a rapidly emerging trend as pure deep learning hits reliability limits. With the explosion of generative models (noted in the 'Artificial Intelligence and Generative Models...' review), the need for rigorous 'syntax checking' of chemical outputs is acute and currently unmet."
+    },
+    "overall_score": 8.35,
+    "most_similar_papers": [
+      {
+        "title": "Artificial Intelligence and Generative Models for Materials Discovery -- A Review",
+        "similarity_explanation": "Both address the generative design of materials. The review highlights the issue of synthesizability and the limitations of current generative models.",
+        "key_differences": "The review focuses on statistical generative models (GANs, VAEs) and post-hoc filtering. This idea proposes an *a priori* formal verification approach using type theory and logic solvers to guarantee synthesizability by construction."
+      },
+      {
+        "title": "Machine learning for molecular and materials science",
+        "similarity_explanation": "Provides the broad context of applying computational methods to materials discovery, discussing the integration of different algorithmic approaches.",
+        "key_differences": "This paper reviews standard ML techniques (regression, classification, neural nets). The idea introduces 'Chemical Type Theory' and SMT solvers, methodologies from computer science (formal methods) not covered in the standard ML toolkit."
+      },
+      {
+        "title": "Integration of materials science and artificial intelligence: From high‐throughput screening to autonomous laboratories",
+        "similarity_explanation": "Discusses automating the materials discovery pipeline, which is the ultimate goal of the synthesis planning proposed in the idea.",
+        "key_differences": "The paper focuses on experimental automation and high-throughput screening loops. The idea focuses on the *computational* validity of the candidates entering that loop, replacing heuristic screening with logical proofs."
+      }
+    ]
+  },
+  {
+    "title": "Multi-Scale Causal Inference Chain",
+    "source": "codex",
+    "originality": {
+      "score": 8.5,
+      "justification": "Shifts the modeling paradigm from correlation (standard ML) to causality (SCMs). While multi-scale modeling is common, framing the atomic-to-continuum transition as a hierarchical causal graph to enabling 'do-calculus' interventions is a novel theoretical formulation in materials science."
+    },
+    "feasibility": {
+      "score": 6.0,
+      "justification": "Requires 'interventional data' (controlled experiments where specific variables are isolated), which is much more expensive to generate than observational data. Computational tools for Causal ML exist (e.g., DoWhy), but adapting them to the complex physics of materials scales is non-trivial."
+    },
+    "impact": {
+      "score": 8.5,
+      "justification": "Enabling true 'counterfactual reasoning' ('what if we changed X?') would revolutionize process optimization. It addresses the 'black box' and reproducibility issues by explicitly modeling mechanisms, potentially solving the generalization problem where models fail on new datasets."
+    },
+    "timeliness": {
+      "score": 8.0,
+      "justification": "Causal AI is a rising frontier in general ML. As materials datasets grow, the limitations of purely correlational models are becoming apparent (highlighted in interpretability reviews), making this a timely theoretical advance."
+    },
+    "overall_score": 8.0,
+    "most_similar_papers": [
+      {
+        "title": "Machine learning for mechanical design of composite materials and composite structures",
+        "similarity_explanation": "Deals with multi-scale relationships in materials (composites) and inverse design.",
+        "key_differences": "The paper relies on standard data-driven ML and physics-embedded ML. The idea explicitly employs *Causal Inference* and SCMs to model the *cause-effect* relationships between scales, rather than just mapping inputs to outputs."
+      },
+      {
+        "title": "Physics-Inspired Interpretability Of Machine Learning Models",
+        "similarity_explanation": "Addresses the need to understand *why* models make decisions, moving beyond black boxes.",
+        "key_differences": "The paper uses energy landscape concepts for interpretability. The idea uses Statistical Causal Models (SCMs) and do-calculus, a completely different mathematical framework rooted in econometrics and statistics."
+      },
+      {
+        "title": "The Future of Material Scientists in an Age of Artificial Intelligence",
+        "similarity_explanation": "Discusses the evolution of AI in materials towards 'hypothesis formulation' and 'knowledge generation'.",
+        "key_differences": "The paper presents a high-level 'AI-ladder'. The idea proposes a concrete technical implementation (Hierarchical Causal Graphs) to achieve the higher rungs of that ladder (reasoning/mechanisms)."
+      }
+    ]
+  },
+  {
+    "title": "Federated Material Ecosystems",
+    "source": "gemini",
+    "originality": {
+      "score": 7.5,
+      "justification": "While Federated Learning (FL) is established in healthcare, its application to the specific 'IP silo' problem in materials science is a novel application context. The combination of FL with Split Learning and Differential Privacy specifically for materials regression tasks represents a strong conceptual transfer."
+    },
+    "feasibility": {
+      "score": 7.0,
+      "justification": "The software stack (e.g., TensorFlow Federated) exists. The main challenge is not technical but organizational (convincing competitors to join). However, the proposal is technically sound and implementable with current cryptographic methods."
+    },
+    "impact": {
+      "score": 9.0,
+      "justification": "Data scarcity is the #1 bottleneck in materials AI. A privacy-preserving framework that unlocks proprietary industrial data for training 'foundation models' would be a massive breakthrough, potentially increasing available training data by orders of magnitude."
+    },
+    "timeliness": {
+      "score": 8.5,
+      "justification": "The 'Ecosystems' paper (2020) identified the need. With the recent rise of massive foundation models in other fields, the pressure to pool data in materials science is higher than ever, making this a critical enabling technology."
+    },
+    "overall_score": 7.95,
+    "most_similar_papers": [
+      {
+        "title": "Emerging materials intelligence ecosystems propelled by machine learning",
+        "similarity_explanation": "Explicitly discusses the concept of materials data ecosystems and the need for sharing.",
+        "key_differences": "The paper outlines the *vision* of ecosystems. The idea provides the *technical solution* (Federated Learning, Differential Privacy) to the key barrier (IP protection) preventing that vision from becoming reality."
+      },
+      {
+        "title": "Changing Data Sources in the Age of Machine Learning for Official Statistics",
+        "similarity_explanation": "Deals with data integrity, sources, and privacy/ethics issues in ML pipelines.",
+        "key_differences": "The paper focuses on official statistics and public data risks. The idea addresses industrial trade secrets and private experimental logs, applying specific privacy-preserving ML techniques."
+      },
+      {
+        "title": "Integration of materials science and artificial intelligence: From high‐throughput screening to autonomous laboratories",
+        "similarity_explanation": "Discusses the integration of data flows across laboratories.",
+        "key_differences": "The paper assumes a more open or centralized integration. The idea specifically targets the *non-sharing* (federated) constraint where data cannot leave the local premise."
+      }
+    ]
+  },
+  {
+    "title": "Self-Supervised Microstructure Learning",
+    "source": "claude",
+    "originality": {
+      "score": 7.0,
+      "justification": "Applying Contrastive Learning (SSL) to microscopy is a logical step given its success in computer vision. The novelty lies in the domain-specific augmentations (crystallographic symmetry rotation, elastic deformation) which tailor general SSL to materials physics."
+    },
+    "feasibility": {
+      "score": 8.5,
+      "justification": "Highly feasible. Unlabeled microscopy images are abundant and cheap. The computational tools (ResNet, SimCLR/InfoNCE) are standard. No exotic hardware or rare data required."
+    },
+    "impact": {
+      "score": 8.5,
+      "justification": "Labeling data is the most expensive part of microstructure analysis. Reducing labeled data requirements by 80% would democratize AI analysis for smaller labs and accelerate characterization workflows significantly."
+    },
+    "timeliness": {
+      "score": 8.5,
+      "justification": "Self-supervised learning is the dominant paradigm in modern computer vision. Bringing this mature methodology to materials characterization is timely and likely to work immediately."
+    },
+    "overall_score": 7.9,
+    "most_similar_papers": [
+      {
+        "title": "The Role of Artificial Intelligence in Microstructural Characterization of Ferrous Materials: A Review of Tools, Findings, and Research Challenges",
+        "similarity_explanation": "Reviews AI tools (CNNs, GANs) for microstructure. Highlights data quality and labeling as challenges.",
+        "key_differences": "The review focuses on supervised learning and GANs. The idea proposes *Self-Supervised Learning* to explicitly solve the data labeling bottleneck mentioned in the review."
+      },
+      {
+        "title": "An Image-Driven Machine Learning Method for Microstructure Characterization in Metal Additive Manufacturing: Generative Adversarial Network",
+        "similarity_explanation": "Uses advanced ML (GANs) on microstructure images.",
+        "key_differences": "The paper uses GANs for *generation/representation*. The idea uses Contrastive Learning for *representation learning* to improve downstream segmentation/classification with few labels."
+      },
+      {
+        "title": "Materials characterization: Can artificial intelligence be used to address reproducibility challenges?",
+        "similarity_explanation": "Discusses automated analysis of microscopy (SEM/TEM) data.",
+        "key_differences": "The paper discusses general automation. The idea introduces a specific algorithmic strategy (SSL with physics-based augmentations) to improve robustness and reduce data needs."
+      }
+    ]
+  },
+  {
+    "title": "Causal Microstructure Graphs",
+    "source": "gemini",
+    "originality": {
+      "score": 8.5,
+      "justification": "Similar to the Multi-Scale Causal Inference idea, but specifically targets the domain of microstructure imaging. Modeling microstructure formation as a causal DAG rather than a texture classification problem is a highly original conceptual shift."
+    },
+    "feasibility": {
+      "score": 6.5,
+      "justification": "Requires domain expertise to construct valid causal graphs and data that supports causal discovery (interventions). Doable, but harder than standard supervised learning."
+    },
+    "impact": {
+      "score": 8.0,
+      "justification": "Would allow researchers to understand the *mechanisms* of processing-structure relations, not just predict outcomes. This is crucial for designing new processing routes."
+    },
+    "timeliness": {
+      "score": 8.0,
+      "justification": "Aligns with the growing interest in Explainable AI and causality in science."
+    },
+    "overall_score": 7.9,
+    "most_similar_papers": [
+      {
+        "title": "The Role of Artificial Intelligence in Microstructural Characterization of Ferrous Materials: A Review of Tools, Findings, and Research Challenges",
+        "similarity_explanation": "Focuses on AI for microstructure characterization.",
+        "key_differences": "The paper reviews correlation-based methods (CNNs). The idea proposes a Causal Inference framework to understand the *formation* mechanisms of the microstructure."
+      },
+      {
+        "title": "Physics-Inspired Interpretability Of Machine Learning Models",
+        "similarity_explanation": "Deals with interpreting model decisions.",
+        "key_differences": "The paper focuses on loss landscapes. The idea uses Structural Causal Models to provide interpretability through causal graphs."
+      },
+      {
+        "title": "An Image-Driven Machine Learning Method for Microstructure Characterization in Metal Additive Manufacturing: Generative Adversarial Network",
+        "similarity_explanation": "Advanced ML on microstructure images.",
+        "key_differences": "The paper generates images. The idea discovers causal relationships *between* processing parameters and image features."
+      }
+    ]
+  },
+  {
+    "title": "Multi-Scale Graph Transformer",
+    "source": "claude",
+    "originality": {
+      "score": 8.0,
+      "justification": "While Transformers are common, designing a specialized hierarchical architecture that explicitly models the physical hierarchy of materials (atoms -> grains -> macro) with attention mechanisms at each scale is a novel and physically-grounded adaptation."
+    },
+    "feasibility": {
+      "score": 7.0,
+      "justification": "Technically feasible to implement. The main challenge is gathering datasets that contain aligned data across all these scales (atomic structure, grain maps, bulk properties) for training."
+    },
+    "impact": {
+      "score": 7.5,
+      "justification": "Would significantly improve predictions for complex properties (like fracture) that depend on multi-scale interactions. A strong contribution to computational mechanics and materials design."
+    },
+    "timeliness": {
+      "score": 8.0,
+      "justification": "Transformers are the state-of-the-art in sequence and graph modeling. Adapting them to the specific multi-scale nature of materials is a timely research direction."
+    },
+    "overall_score": 7.65,
+    "most_similar_papers": [
+      {
+        "title": "Machine learning for mechanical design of composite materials and composite structures",
+        "similarity_explanation": "Discusses multi-scale computations and machine learning for composites.",
+        "key_differences": "The paper discusses general integration of ML. The idea proposes a specific *Graph Transformer* architecture with hierarchical attention to solve the multi-scale information flow problem."
+      },
+      {
+        "title": "Machine learning for molecular and materials science",
+        "similarity_explanation": "General ML for materials.",
+        "key_differences": "The paper reviews standard GNNs. The idea extends this to a *Multi-Scale* Transformer, addressing the gap between atomic and continuum modeling."
+      },
+      {
+        "title": "A snapshot review on soft materials assembly design utilizing machine learning methods",
+        "similarity_explanation": "Discusses structure characterization.",
+        "key_differences": "The paper focuses on soft materials assembly. The idea is a general architecture for polycrystalline and composite materials using hierarchical attention."
+      }
+    ]
+  },
+  {
+    "title": "Physics-Informed GAN for Materials",
+    "source": "claude",
+    "originality": {
+      "score": 7.5,
+      "justification": "Integrating physics constraints into GANs is a known concept, but the specific multi-discriminator approach (Thermodynamic + Symmetry) and the use of curriculum learning for these constraints is a well-refined and novel architectural detail."
+    },
+    "feasibility": {
+      "score": 6.0,
+      "justification": "Training GANs is unstable. Pre-training discriminators with DFT data (Materials Project) is feasible but computationally expensive and technically demanding."
+    },
+    "impact": {
+      "score": 8.0,
+      "justification": "Synthesizability is a major issue. A model that generates 50-60% more valid structures would be highly valuable for discovery pipelines, reducing waste in subsequent validation steps."
+    },
+    "timeliness": {
+      "score": 9.0,
+      "justification": "Generative models are at the peak of interest (as seen in the 2025 review paper). Addressing their physical validity is the most urgent next step for the field."
+    },
+    "overall_score": 7.5,
+    "most_similar_papers": [
+      {
+        "title": "Artificial Intelligence and Generative Models for Materials Discovery -- A Review",
+        "similarity_explanation": "Extensive discussion of generative models and the challenge of synthesizability.",
+        "key_differences": "The review identifies the problem. The idea proposes a specific solution: a multi-discriminator GAN with thermodynamic loss."
+      },
+      {
+        "title": "An Image-Driven Machine Learning Method for Microstructure Characterization in Metal Additive Manufacturing: Generative Adversarial Network",
+        "similarity_explanation": "Uses GANs in a materials context.",
+        "key_differences": "The paper uses GANs for *image* generation (microstructure). The idea uses GANs for *crystal structure* generation with physics constraints."
+      },
+      {
+        "title": "Machine learning for molecular and materials science",
+        "similarity_explanation": "General context of ML in materials.",
+        "key_differences": "Standard review vs. specific architectural proposal for physics-constrained generation."
+      }
+    ]
+  },
+  {
+    "title": "Active Learning Spectroscopy",
+    "source": "claude",
+    "originality": {
+      "score": 6.5,
+      "justification": "Active learning is standard. The novelty is the 'cost-aware' acquisition function that specifically models instrument time (XRD vs Raman) and noise levels. It's a practical engineering improvement rather than a fundamental theoretical shift."
+    },
+    "feasibility": {
+      "score": 8.0,
+      "justification": "Very feasible. Can be simulated with existing datasets or implemented in a real loop using standard libraries (BoTorch, etc.) and lab automation protocols."
+    },
+    "impact": {
+      "score": 7.0,
+      "justification": "Accelerates materials discovery by optimizing resource usage. Practical and useful for autonomous labs, though perhaps not 'transformative' in terms of new science."
+    },
+    "timeliness": {
+      "score": 7.5,
+      "justification": "Autonomous laboratories are a growing trend (2025 paper). Optimization algorithms that handle real-world constraints (time/cost) are needed now."
+    },
+    "overall_score": 7.15,
+    "most_similar_papers": [
+      {
+        "title": "Integration of materials science and artificial intelligence: From high‐throughput screening to autonomous laboratories",
+        "similarity_explanation": "Discusses autonomous loops and screening.",
+        "key_differences": "The paper describes the system. The idea improves the *decision-making algorithm* within that system to account for measurement costs."
+      },
+      {
+        "title": "Materials characterization: Can artificial intelligence be used to address reproducibility challenges?",
+        "similarity_explanation": "Focuses on surface analysis and spectroscopy.",
+        "key_differences": "The paper focuses on analysis/interpretation. The idea focuses on the *acquisition strategy* (which experiment to do next)."
+      },
+      {
+        "title": "Applied Artificial Intelligence in Materials Science and Material Design",
+        "similarity_explanation": "Mentions spectroscopy and AI.",
+        "key_differences": "General application review vs. specific active learning methodology."
+      }
+    ]
+  },
+  {
+    "title": "Adversarial Synthesizability Filter",
+    "source": "codex",
+    "originality": {
+      "score": 7.0,
+      "justification": "Using a discriminator trained on success/failure data is a good idea. The novelty is limited by the fact that this is a standard adversarial setup, but the focus on 'failed' experiments (negative data) is a strong point."
+    },
+    "feasibility": {
+      "score": 4.0,
+      "justification": "Low feasibility. The proposal relies on a 'benchmark dataset of 50K+ synthesis attempts (success/failure)'. Such a dataset does not exist publicly, and mining negative results from literature is notoriously difficult/impossible. Collecting it de novo is a massive undertaking."
+    },
+    "impact": {
+      "score": 8.0,
+      "justification": "If achieved, it would solve the 'synthesizability' gap. However, the dependence on non-existent data severely hampers immediate impact."
+    },
+    "timeliness": {
+      "score": 8.0,
+      "justification": "Synthesizability is a critical bottleneck for generative models right now."
+    },
+    "overall_score": 6.8,
+    "most_similar_papers": [
+      {
+        "title": "Artificial Intelligence and Generative Models for Materials Discovery -- A Review",
+        "similarity_explanation": "Discusses the lack of synthesizability in generative models.",
+        "key_differences": "The paper reviews the problem. The idea proposes a solution based on mining negative data (failed experiments)."
+      },
+      {
+        "title": "Integration of materials science and artificial intelligence: From high‐throughput screening to autonomous laboratories",
+        "similarity_explanation": "High-throughput synthesis generates the kind of data this idea needs.",
+        "key_differences": "The paper focuses on the generation of data. The idea focuses on using that data (specifically failures) to train a filter."
+      },
+      {
+        "title": "Machine learning for molecular and materials science",
+        "similarity_explanation": "General ML context.",
+        "key_differences": "Standard ML vs. Adversarial filtering with negative data."
+      }
+    ]
+  },
+  {
+    "title": "Beyond Black-Box AI in Materials",
+    "source": "codex",
+    "originality": {
+      "score": 6.0,
+      "justification": "Physics-Informed Neural Networks (PINNs) and Symbolic Regression are well-established fields. Combining them is a solid approach but not highly novel in 2026. It represents best practices rather than a breakthrough idea."
+    },
+    "feasibility": {
+      "score": 7.5,
+      "justification": "Tools exist (PySR, PINN libraries). Feasible to implement."
+    },
+    "impact": {
+      "score": 7.0,
+      "justification": "Interpretability is important for trust and scientific understanding. Useful, but incremental compared to enabling new discovery paradigms."
+    },
+    "timeliness": {
+      "score": 7.0,
+      "justification": "Interpretability is a persistent concern, but the 'physics-informed' angle has been active for several years."
+    },
+    "overall_score": 6.7,
+    "most_similar_papers": [
+      {
+        "title": "Physics-Inspired Interpretability Of Machine Learning Models",
+        "similarity_explanation": "Directly addresses physics-based interpretability.",
+        "key_differences": "The paper focuses on energy landscapes. The idea focuses on Symbolic Regression and embedding conservation laws as constraints."
+      },
+      {
+        "title": "Study on the Helpfulness of Explainable Artificial Intelligence",
+        "similarity_explanation": "General XAI focus.",
+        "key_differences": "The paper is a user study on XAI. The idea is a method development proposal for physics-constrained architectures."
+      },
+      {
+        "title": "The Future of Material Scientists in an Age of Artificial Intelligence",
+        "similarity_explanation": "Discusses the role of AI in generating knowledge.",
+        "key_differences": "High-level discussion vs. specific technical proposal (Symbolic Regression)."
+      }
+    ]
+  }
+]
